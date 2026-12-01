@@ -149,7 +149,7 @@
       "device": "desk",
       "kind": "revise",
       "edge": "upstream",
-      "fromTick": 2,
+      "fromTick": 1,
       "rev": 2,
       "value": 7
     },
