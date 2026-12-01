@@ -1,0 +1,173 @@
+{
+  "targets": {
+    "stripe": {
+      "cells": 10,
+      "halo": 4,
+      "hostSpill": true
+    },
+    "wave": {
+      "cells": 10,
+      "halo": 4,
+      "hostSpill": true
+    }
+  },
+  "bounds": {
+    "s": [
+      0,
+      4
+    ],
+    "t": [
+      0,
+      6
+    ],
+    "d": [
+      1,
+      2
+    ],
+    "legalInputs": [
+      "d1-full",
+      "d2-missing"
+    ]
+  },
+  "release": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "boundaries": {
+    "d1-full": {
+      "negativeTime": {
+        "-1": [
+          3,
+          3,
+          4,
+          5
+        ]
+      },
+      "upstream": {
+        "start": -1,
+        "values": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4
+        ]
+      }
+    },
+    "d2-missing": {
+      "negativeTime": {
+        "-1": [
+          3,
+          3,
+          4,
+          5
+        ]
+      },
+      "upstream": {
+        "start": -1,
+        "values": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4
+        ]
+      }
+    }
+  },
+  "events": [
+    {
+      "device": "wave",
+      "kind": "read",
+      "point": [
+        1,
+        1
+      ],
+      "dependency": [
+        0,
+        -1
+      ],
+      "rev": 1
+    },
+    {
+      "device": "stripe",
+      "kind": "delivered",
+      "span": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "edgeRev": 1,
+      "id": "p1"
+    },
+    {
+      "device": "desk",
+      "kind": "adopt",
+      "id": "p1",
+      "rev": 1
+    },
+    {
+      "device": "desk",
+      "kind": "revise",
+      "edge": "upstream",
+      "fromTick": 2,
+      "rev": 2,
+      "value": 7
+    },
+    {
+      "device": "stripe",
+      "kind": "completed",
+      "span": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "edgeRev": 1,
+      "id": "p2"
+    }
+  ]
+}

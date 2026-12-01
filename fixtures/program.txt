@@ -1,0 +1,5 @@
+parameter d in 1..2;
+domain U = {(s,t) | 0<=s<4 and 0<=t<6};
+boundary old = q[s,-1], inflow = q[-1,t] for -1<=t<6;
+q[s,t] = q[s,t-1] + q[s-1,t-d] - release[s,t];
+emit q in station-time order;
